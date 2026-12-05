@@ -34,6 +34,33 @@ nav a.active {
     color: #e2733a;
 }
 
+.lang-switch {
+    display: flex;
+    gap: 6px;
+}
+
+.lang-switch button {
+    margin-left: 0;
+    padding: 4px 10px;
+    font-size: 12px;
+    background-color: transparent;
+    color: #e6e6e6;
+    border: 1px solid #333333;
+    border-radius: 4px;
+}
+
+.lang-switch button:hover {
+    transform: none;
+    background-color: transparent;
+    border-color: #e2733a;
+}
+
+.lang-switch button.active {
+    background-color: #e2733a;
+    color: #121212;
+    border-color: #e2733a;
+}
+
 header {
     min-height: 85vh;
     display: flex;

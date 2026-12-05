@@ -1,12 +1,15 @@
+// IDIOMA ATUAL (começa em inglês; muda na função trocarIdioma)
+let idiomaAtual = "en";
+
 // BOTÃO DE COPIAR E-MAIL
 const botao = document.querySelector("#copy-email");
 
 botao.addEventListener("click", () => {
     navigator.clipboard.writeText("c.gilletmachado@gmail.com");
-    botao.textContent = "Copied!";
+    botao.textContent = traducoes[idiomaAtual]["copied"];
 
     setTimeout(() => {
-        botao.textContent = "Copy email";
+        botao.textContent = traducoes[idiomaAtual]["copy"];
     }, 2000);
 });
 
@@ -47,16 +50,76 @@ secoes.forEach((secao) => {
 });
 
 // EFEITO DE DIGITAÇÃO
-const textoDigitado = "Computer Engineer | Game Developer";
 const elementoDigitado = document.querySelector("#typing");
-let indice = 0;
+let timerDigitacao;
 
-function digitar() {
-    if (indice < textoDigitado.length) {
-        elementoDigitado.textContent += textoDigitado[indice];
-        indice++;
-        setTimeout(digitar, 70);
+function digitar(texto) {
+    clearTimeout(timerDigitacao);
+    elementoDigitado.textContent = "";
+    let indice = 0;
+
+    function proximaLetra() {
+        if (indice < texto.length) {
+            elementoDigitado.textContent += texto[indice];
+            indice++;
+            timerDigitacao = setTimeout(proximaLetra, 70);
+        }
+    }
+
+    proximaLetra();
+}
+
+// TROCA DE IDIOMA
+const botoesIdioma = document.querySelectorAll(".lang-switch button");
+const idiomasHtml = { en: "en", pt: "pt-BR", es: "es" };
+
+function trocarIdioma(idioma) {
+    idiomaAtual = idioma;
+    const textos = traducoes[idioma];
+
+    document.querySelectorAll("[data-i18n]").forEach((elemento) => {
+        const chave = elemento.dataset.i18n;
+        if (textos[chave]) {
+            elemento.innerHTML = textos[chave];
+        }
+    });
+
+    document.documentElement.lang = idiomasHtml[idioma];
+    document.title = textos["pageTitle"];
+    document.querySelector("#resume-link").href = textos["resumeFile"];
+
+    botoesIdioma.forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === idioma);
+    });
+
+    digitar(textos["typing"]);
+
+    try {
+        localStorage.setItem("idioma", idioma);
+    } catch (erro) {
+        // Alguns navegadores bloqueiam o localStorage; o site continua funcionando.
     }
 }
 
-digitar();
+botoesIdioma.forEach((b) => {
+    b.addEventListener("click", () => trocarIdioma(b.dataset.lang));
+});
+
+// IDIOMA INICIAL: o último escolhido, ou o idioma do navegador do visitante
+function idiomaInicial() {
+    try {
+        const salvo = localStorage.getItem("idioma");
+        if (salvo && traducoes[salvo]) {
+            return salvo;
+        }
+    } catch (erro) {
+        // Sem acesso ao localStorage: segue para o idioma do navegador.
+    }
+
+    const doNavegador = (navigator.language || "en").toLowerCase();
+    if (doNavegador.startsWith("pt")) return "pt";
+    if (doNavegador.startsWith("es")) return "es";
+    return "en";
+}
+
+trocarIdioma(idiomaInicial());

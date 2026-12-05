@@ -8,16 +8,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="translations.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
     <nav>
-        <a href="#about">About</a>
-        <a href="#project">Project</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#project" data-i18n="nav.project">Project</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#education" data-i18n="nav.education">Education</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+
+        <div class="lang-switch">
+            <button data-lang="en">EN</button>
+            <button data-lang="pt">PT</button>
+            <button data-lang="es">ES</button>
+        </div>
     </nav>
 
     <header>
@@ -28,106 +35,106 @@
     <main>
         <!-- ABOUT ME -->
         <section id="about">
-            <h2>About Me</h2>
-            <p>Hi! I'm a <strong>Computer Engineer</strong> and <strong>Gameplay Programmer</strong> who enjoys building game systems that feel good to play.</p>
-            <p>I work mainly with <strong>Unity (C#)</strong> and <strong>Unreal Engine (C++ / Blueprint)</strong>. On <strong>Project Legends</strong>, a 2D folk horror metroidvania, I built nearly all the gameplay: combat, enemy AI and character movement.</p>
-            <p>I graduated in <strong>Computer Engineering</strong> and I'm currently taking postgraduate courses in <strong>Digital Game Development</strong>, <strong>Full Stack Development</strong> and <strong>Databases</strong>.</p>
+            <h2 data-i18n="about.title">About Me</h2>
+            <p data-i18n="about.p1">Hi! I'm a <strong>Computer Engineer</strong> and <strong>Gameplay Programmer</strong> who enjoys building game systems that feel good to play.</p>
+            <p data-i18n="about.p2">I work mainly with <strong>Unity (C#)</strong> and <strong>Unreal Engine (C++ / Blueprint)</strong>. On <strong>Project Legends</strong>, a 2D folk horror metroidvania, I built nearly all the gameplay: combat, enemy AI and character movement.</p>
+            <p data-i18n="about.p3">I graduated in <strong>Computer Engineering</strong> and I'm currently taking postgraduate courses in <strong>Digital Game Development</strong>, <strong>Full Stack Development</strong> and <strong>Databases</strong>.</p>
         </section>
 
         <!-- FEATURED PROJECT -->
         <section id="project">
-            <h2>Featured Project: Project Legends</h2>
-            <p>A <em>2D folk horror metroidvania</em> developed in Unity as a team. I was responsible for nearly all of the gameplay programming in C#.</p>
+            <h2 data-i18n="project.title">Featured Project: Project Legends</h2>
+            <p data-i18n="project.intro">A <em>2D folk horror metroidvania</em> developed in Unity as a team. I was responsible for nearly all of the gameplay programming in C#.</p>
 
             <div class="feature">
                 <video src="media/combat.mp4" autoplay loop muted playsinline></video>
                 <div>
-                    <h3>Combat System</h3>
-                    <p>Melee combat built around the character's spear. Attacks use hitboxes to register hits, enemies have their own health bars, and both sides react to damage with hit feedback and knockback. Defeated enemies play a death effect before leaving the scene.</p>
+                    <h3 data-i18n="combat.title">Combat System</h3>
+                    <p data-i18n="combat.text">Melee combat built around the character's spear. Attacks use hitboxes to register hits, enemies have their own health bars, and both sides react to damage with hit feedback and knockback. Defeated enemies play a death effect before leaving the scene.</p>
                 </div>
             </div>
 
             <div class="feature">
                 <video src="media/enemy-ai.mp4" autoplay loop muted playsinline></video>
                 <div>
-                    <h3>Enemy AI</h3>
-                    <p>Enemies detect the player, chase them and attack once they're in range. Multiple enemies can engage at the same time, each one handling its own state: moving, attacking, taking damage and dying.</p>
+                    <h3 data-i18n="ai.title">Enemy AI</h3>
+                    <p data-i18n="ai.text">Enemies detect the player, chase them and attack once they're in range. Multiple enemies can engage at the same time, each one handling its own state: moving, attacking, taking damage and dying.</p>
                 </div>
             </div>
 
             <div class="feature">
                 <video src="media/movement.mp4" autoplay loop muted playsinline></video>
                 <div>
-                    <h3>Character Movement</h3>
-                    <p>Responsive 2D platformer movement: running, jumping, double jump, wall interaction and aerial attacks, tuned to feel precise when moving between platforms.</p>
+                    <h3 data-i18n="movement.title">Character Movement</h3>
+                    <p data-i18n="movement.text">Responsive 2D platformer movement: running, jumping, double jump, wall interaction and aerial attacks, tuned to feel precise when moving between platforms.</p>
                 </div>
             </div>
         </section>
 
         <!-- SKILLS -->
         <section id="skills">
-            <h2>Skills</h2>
+            <h2 data-i18n="skills.title">Skills</h2>
 
-            <h3>Game Development</h3>
+            <h3 data-i18n="skills.gamedev">Game Development</h3>
             <ul>
                 <li>Unity (C# / .NET)</li>
                 <li>Unreal Engine (C++ / Blueprint)</li>
-                <li>Gameplay programming</li>
-                <li>Enemy AI</li>
+                <li data-i18n="skills.gameplay">Gameplay programming</li>
+                <li data-i18n="skills.ai">Enemy AI</li>
             </ul>
 
-            <h3>Other</h3>
+            <h3 data-i18n="skills.other">Other</h3>
             <ul>
                 <li>C, C++, Python</li>
                 <li>PostgreSQL</li>
                 <li>Power BI</li>
-                <li>Networking and IT infrastructure (CCNAv7)</li>
+                <li data-i18n="skills.networking">Networking and IT infrastructure (CCNAv7)</li>
             </ul>
         </section>
 
         <!-- EDUCATION -->
         <section id="education">
-            <h2>Education</h2>
+            <h2 data-i18n="education.title">Education</h2>
             <ul>
-                <li><strong>Postgraduate Degree in Digital Game Development</strong> – Faculdade Líbano (in progress)</li>
-                <li><strong>Postgraduate Degree in Full Stack Development</strong> – Faculdade Líbano (in progress)</li>
-                <li><strong>Postgraduate Degree in Databases</strong> – Faculdade Líbano (in progress)</li>
-                <li><strong>Bachelor's Degree in Computer Engineering</strong> – CESUPA (2021 – 2025)</li>
+                <li><strong data-i18n="edu.games">Postgraduate Degree in Digital Game Development</strong> – Faculdade Líbano <span data-i18n="edu.inProgress">(in progress)</span></li>
+                <li><strong data-i18n="edu.fullstack">Postgraduate Degree in Full Stack Development</strong> – Faculdade Líbano <span data-i18n="edu.inProgress">(in progress)</span></li>
+                <li><strong data-i18n="edu.databases">Postgraduate Degree in Databases</strong> – Faculdade Líbano <span data-i18n="edu.inProgress">(in progress)</span></li>
+                <li><strong data-i18n="edu.bachelor">Bachelor's Degree in Computer Engineering</strong> – CESUPA (2021 – 2025)</li>
             </ul>
         </section>
 
         <!-- EXPERIENCE -->
         <section id="experience">
-            <h2>Experience</h2>
+            <h2 data-i18n="experience.title">Experience</h2>
             <ul>
-                <li><strong>Customer Support</strong> – TICKZI</li>
-                <li><strong>Partner and IT Administrator</strong> – NexusTech</li>
-                <li><strong>Zone Manager and IT Technician</strong> – DMDL Group (COP30)</li>
-                <li><strong>Administrator and Stream Manager</strong> – Coliga</li>
-                <li><strong>Intern</strong> – Compurede</li>
-                <li><strong>Intern</strong> – Leal Moreira</li>
-                <li><strong>Intern</strong> – Corrente Jurídica</li>
+                <li><strong data-i18n="exp.support">Customer Support</strong> – TICKZI</li>
+                <li><strong data-i18n="exp.partner">Partner and IT Administrator</strong> – NexusTech</li>
+                <li><strong data-i18n="exp.zone">Zone Manager and IT Technician</strong> – DMDL Group (COP30)</li>
+                <li><strong data-i18n="exp.admin">Administrator and Stream Manager</strong> – Coliga</li>
+                <li><strong data-i18n="exp.intern">Intern</strong> – Compurede</li>
+                <li><strong data-i18n="exp.intern">Intern</strong> – Leal Moreira</li>
+                <li><strong data-i18n="exp.intern">Intern</strong> – Corrente Jurídica</li>
             </ul>
         </section>
 
         <!-- ACHIEVEMENTS -->
         <section id="achievements">
-            <h2>Achievements</h2>
+            <h2 data-i18n="achievements.title">Achievements</h2>
             <ul>
-                <li><strong>2nd place at Amazon Hacking 2023</strong> – a machine built as a team to extract oil from Amazonian fruits more sustainably.</li>
-                <li><strong>Sinapse Bio 2023 and 2024</strong> – startup acceleration program: reached the second phase in 2023 and graduated in 2024.</li>
+                <li data-i18n="ach.hacking"><strong>2nd place at Amazon Hacking 2023</strong> – a machine built as a team to extract oil from Amazonian fruits more sustainably.</li>
+                <li data-i18n="ach.sinapse"><strong>Sinapse Bio 2023 and 2024</strong> – startup acceleration program: reached the second phase in 2023 and graduated in 2024.</li>
             </ul>
         </section>
 
         <!-- CONTACT -->
         <section id="contact">
-            <h2>Contact</h2>
-            <p>Interested in working together? Get in touch!</p>
+            <h2 data-i18n="contact.title">Contact</h2>
+            <p data-i18n="contact.text">Interested in working together? Get in touch!</p>
             <p>
                 <a href="mailto:c.gilletmachado@gmail.com">c.gilletmachado@gmail.com</a>
-                <button id="copy-email">Copy email</button>
+                <button id="copy-email" data-i18n="copy">Copy email</button>
             </p>
-            <p><a href="resume-caio-gillet.pdf" download>Download my resume (PDF)</a></p>
+            <p><a id="resume-link" href="resume-caio-gillet.pdf" download data-i18n="contact.resume">Download my resume (PDF)</a></p>
         </section>
     </main>
 

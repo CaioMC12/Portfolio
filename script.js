@@ -69,8 +69,34 @@ function digitar(texto) {
     proximaLetra();
 }
 
+// MENU DE IDIOMAS (AS TRÊS BARRINHAS)
+const menuIdioma = document.querySelector(".lang-menu");
+const botaoMenu = document.querySelector("#lang-toggle");
+
+function fecharMenuIdioma() {
+    menuIdioma.classList.remove("open");
+    botaoMenu.setAttribute("aria-expanded", "false");
+}
+
+botaoMenu.addEventListener("click", () => {
+    const aberto = menuIdioma.classList.toggle("open");
+    botaoMenu.setAttribute("aria-expanded", aberto);
+});
+
+document.addEventListener("click", (evento) => {
+    if (!menuIdioma.contains(evento.target)) {
+        fecharMenuIdioma();
+    }
+});
+
+document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") {
+        fecharMenuIdioma();
+    }
+});
+
 // TROCA DE IDIOMA
-const botoesIdioma = document.querySelectorAll(".lang-switch button");
+const botoesIdioma = document.querySelectorAll(".lang-options button");
 const idiomasHtml = { en: "en", pt: "pt-BR", es: "es" };
 
 function trocarIdioma(idioma) {
@@ -102,7 +128,10 @@ function trocarIdioma(idioma) {
 }
 
 botoesIdioma.forEach((b) => {
-    b.addEventListener("click", () => trocarIdioma(b.dataset.lang));
+    b.addEventListener("click", () => {
+        trocarIdioma(b.dataset.lang);
+        fecharMenuIdioma();
+    });
 });
 
 // IDIOMA INICIAL: o último escolhido, ou o idioma do navegador do visitante

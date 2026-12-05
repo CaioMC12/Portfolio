@@ -34,31 +34,91 @@ nav a.active {
     color: #e2733a;
 }
 
-.lang-switch {
-    display: flex;
-    gap: 6px;
+.lang-menu {
+    position: relative;
 }
 
-.lang-switch button {
+#lang-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
     margin-left: 0;
-    padding: 4px 10px;
-    font-size: 12px;
+    padding: 6px;
+    background-color: transparent;
+}
+
+#lang-toggle:hover {
+    transform: none;
+    background-color: transparent;
+}
+
+#lang-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #e6e6e6;
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s, background-color 0.3s;
+}
+
+#lang-toggle:hover span {
+    background-color: #e2733a;
+}
+
+.lang-menu.open #lang-toggle span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.lang-menu.open #lang-toggle span:nth-child(2) {
+    opacity: 0;
+}
+
+.lang-menu.open #lang-toggle span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.lang-options {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 130px;
+    padding: 6px;
+    background-color: #1a1a1a;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.lang-menu.open .lang-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.lang-options button {
+    margin-left: 0;
+    padding: 8px 12px;
+    text-align: left;
     background-color: transparent;
     color: #e6e6e6;
-    border: 1px solid #333333;
     border-radius: 4px;
 }
 
-.lang-switch button:hover {
+.lang-options button:hover {
     transform: none;
-    background-color: transparent;
-    border-color: #e2733a;
+    background-color: #2a2a2a;
 }
 
-.lang-switch button.active {
-    background-color: #e2733a;
-    color: #121212;
-    border-color: #e2733a;
+.lang-options button.active {
+    color: #e2733a;
 }
 
 header {

@@ -47,6 +47,7 @@ The highlight of the site is **Project Legends**, a 2D folk horror metroidvania 
 
 ## Features
 
+- **Three languages**: English, Portuguese and Spanish, chosen from a hamburger menu. The site opens in the visitor's browser language and remembers their choice (`localStorage`)
 - **Hero section** with a pixel-art title font and a typewriter effect, written in vanilla JavaScript
 - **Sticky navigation bar** with smooth scrolling and automatic highlight of the current section (`IntersectionObserver`)
 - **Scroll-reveal animations**: each section fades in as it enters the screen
@@ -59,7 +60,7 @@ The highlight of the site is **Project Legends**, a 2D folk horror metroidvania 
 
 - **HTML5**: semantic structure (`header`, `nav`, `main`, `section`, `footer`)
 - **CSS3**: Flexbox, transitions, keyframe animations, gradients, media queries
-- **JavaScript (ES6+)**: DOM manipulation, events, `IntersectionObserver`, Clipboard API
+- **JavaScript (ES6+)**: DOM manipulation, events, `IntersectionObserver`, Clipboard API, `localStorage`, `data-*` attributes for translations
 - **Google Fonts**: [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) and [Inter](https://fonts.google.com/specimen/Inter)
 - **Netlify**: hosting
 
@@ -69,8 +70,10 @@ The highlight of the site is **Project Legends**, a 2D folk horror metroidvania 
 portfolio/
 ├── index.html               # Page structure and content
 ├── style.css                # Layout, colors, animations and responsive rules
-├── script.js                # Interactivity: copy button, scroll reveal, active menu, typing effect
-├── resume-caio-gillet.pdf   # Downloadable resume
+├── script.js                # Interactivity: language menu, copy button, scroll reveal, active menu, typing effect
+├── translations.js          # Every text of the site in English, Portuguese and Spanish
+├── resume-caio-gillet.pdf   # Downloadable resume (English)
+├── curriculo-caio-gillet.pdf # Downloadable resume (Portuguese)
 ├── media/                   # Gameplay clips used on the site
 │   ├── combat.mp4
 │   ├── enemy-ai.mp4
